@@ -1,0 +1,22 @@
+[
+  {"query": "what ops can I run in vamana", "should_trigger": true},
+  {"query": "can you caption all the clips in my 'kitchen pick' workspace and download the captions", "should_trigger": true},
+  {"query": "we just dumped 40TB of aloha episodes into s3://lab-recordings/aloha/ — get it into the platform so we can run embeddings on it", "should_trigger": true},
+  {"query": "the import from our tigris bucket has been sitting there for an hour, is it broken?", "should_trigger": true},
+  {"query": "set up a webhook so our slack bot hears when batch runs on vamana finish", "should_trigger": true},
+  {"query": "write a python service that kicks off depth estimation whenever a new workspace is created in vamana and stores the results in our db", "should_trigger": true},
+  {"query": "export the teleop workspace as a lerobot dataset and push it to our gcs bucket", "should_trigger": true},
+  {"query": "how do i install the vamana cli on my mac", "should_trigger": true},
+  {"query": "run QC on the footage from yesterday's collection session overnight, cheapest way possible", "should_trigger": true},
+  {"query": "the agent planner asked me which camera is primary for my import — the wrist cam is. can you tell it?", "should_trigger": true},
+  {"query": "write a boto3 script that lists every object under s3://lab-recordings/aloha/ and totals the sizes", "should_trigger": false},
+  {"query": "convert these 30 .mov files to mp4 with ffmpeg and downscale to 720p", "should_trigger": false},
+  {"query": "train a LeRobot ACT policy on the dataset in ./data/pick_place", "should_trigger": false},
+  {"query": "help me write a Standard Webhooks verifier for our Stripe integration", "should_trigger": false},
+  {"query": "add an Oban worker to the elixir backend that retries failed exports", "should_trigger": false},
+  {"query": "caption this image for me: ./screenshot.png", "should_trigger": false},
+  {"query": "what's the difference between MCAP and rosbag2 formats?", "should_trigger": false},
+  {"query": "set up an S3 lifecycle rule so the raw-footage bucket moves objects to glacier after 30 days", "should_trigger": false},
+  {"query": "open this parquet file and plot joint positions over time", "should_trigger": false},
+  {"query": "run the pytest suite for the vamana-platform-sdk repo and fix the failing tests", "should_trigger": false}
+]

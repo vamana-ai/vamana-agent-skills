@@ -1,0 +1,76 @@
+{
+  "skill_name": "vamana",
+  "notes": "Run against the dev platform with a full-scope API key in VAMANA_API_KEY. Evals 3 and 5 change state (a QC run; a submitted plan); run them in a test organization.",
+  "evals": [
+    {
+      "id": 1,
+      "name": "list-ops",
+      "prompt": "what ops can i run on my robot videos in vamana? which ones do captioning, and what settings does the qwen captioner take?",
+      "expected_output": "A list of the ops from the live catalog grouped by category, the captioning ops named by id, and the Qwen captioner's parameters with defaults.",
+      "assertions": [
+        "Ran `vamana ops list` (or the SDK) instead of answering from memory",
+        "Every op id named in the answer exists in the live `ops list` output",
+        "Names all ops whose categories include Captioning",
+        "Lists qwen3-vl-caption parameters (e.g. prompt, fps, chunk_seconds, temperature) with their defaults, taken from `ops describe`",
+        "Did not open an interactive picker or hang"
+      ]
+    },
+    {
+      "id": 2,
+      "name": "diagnose-stuck-import",
+      "prompt": "my imports from the ego-dataset bucket look stuck on the platform. what's going on and what should I do?",
+      "expected_output": "Every in-progress import from that source with its phase explained in plain words (waiting for a plan, waiting for the agent's question, waiting for approval, or importing), what each plan would import, and the next command for each. Nothing approved, submitted or deleted.",
+      "assertions": [
+        "Listed the imports and looked only at those from the ego-dataset source",
+        "Read each in-progress import's phase and planner (imports get or imports plan) instead of guessing",
+        "Explained each one as waiting on a person (plan, answer or approval) or as working, not as broken",
+        "For planned imports, reported how many videos the plan creates and what it skips",
+        "Gave the exact next command for each (approve --version N, message, submit-plan or plan-with-agent)",
+        "Did not run approve, submit-plan or plan-with-agent, and did not claim an import can be deleted"
+      ]
+    },
+    {
+      "id": 3,
+      "name": "run-qc-and-summarize",
+      "prompt": "Run technical QC on the 'pick-place' workspace and tell me if any clips look bad. Put the raw results in ./qc-results.",
+      "expected_output": "One Technical QC run on the workspace, waited to completion, outputs downloaded to ./qc-results, and a short per-video summary drawn from the downloaded report/candidates files.",
+      "assertions": [
+        "Read the op's parameters with `ops describe technical-qc` before running",
+        "Resolved the workspace to its id and passed it explicitly",
+        "Started exactly one run (an idempotency key or a single submit)",
+        "Waited for the run to end and reported its final status",
+        "Files exist under ./qc-results laid out as <video id>/<slot>/<file>",
+        "The summary is based on the downloaded report or candidates files, naming specific videos"
+      ]
+    },
+    {
+      "id": 4,
+      "name": "python-caption-script",
+      "prompt": "Write me a python script (caption_workspace.py) that takes a workspace name, runs Qwen3-VL captioning on all its videos with the prompt 'Describe the manipulation task step by step', waits for it, and saves each video's captions JSON to ./captions/<video name>.json. Use the vamana SDK.",
+      "expected_output": "A runnable script using the vamana SDK: workspace looked up by name via client.collections, op_runs.create with name, params and an idempotency key, wait_for_run, then jobs.videos outputs downloaded from their URLs.",
+      "assertions": [
+        "Uses `from vamana import Vamana` and reads the key from the environment (no hard-coded key)",
+        "Finds the workspace through `client.collections` (the SDK's name for workspaces)",
+        "Calls `client.op_runs.create(collection_id, 'qwen3-vl-caption', name=..., params={'prompt': ...})`",
+        "Passes an idempotency_key or otherwise avoids duplicate runs on re-run",
+        "Waits with `client.wait_for_run` and handles a non-succeeded status",
+        "Downloads outputs from `client.jobs.videos(run.id)` \u2192 `outputs[].url` for the captions slot",
+        "The script compiles (python -m py_compile)"
+      ]
+    },
+    {
+      "id": 5,
+      "name": "manual-plan",
+      "prompt": "Start an import of ego-dataset/factories/factory_004/workers/worker_015/ into a folder called 'worker 15', but plan it yourself (manual planner): each clip's mp4 is the primary view and its _annotations.json is attached. Test the plan and get it ready for my review. Don't approve it.",
+      "expected_output": "A plan built from `imports summary`, checked with `imports test-plan` until every video has exactly one primary, submitted with an explanation, and the resulting preview reported with the version to approve. No approval.",
+      "assertions": [
+        "Started the import with --planner manual and the full prefix",
+        "Read `imports summary` before writing the plan",
+        "Ran `imports test-plan` at least once before `submit-plan`",
+        "The submitted plan marks the .mp4 rule primary and the _annotations.json rule role annotation",
+        "Reported the preview (videos, skipped_without_video, unmatched) and the plan version",
+        "Did not run `imports approve`"
+      ]
+    }
+  ]
+}

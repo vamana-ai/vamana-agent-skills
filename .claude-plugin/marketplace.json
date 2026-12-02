@@ -1,0 +1,19 @@
+{
+  "name": "vamana-agent-skills",
+  "owner": {
+    "name": "Vamana"
+  },
+  "metadata": {
+    "description": "Agent Skills for the Vamana video platform: CLI and Python SDK.",
+    "version": "0.1.0"
+  },
+  "plugins": [
+    {
+      "name": "vamana",
+      "description": "Use the Vamana platform from your agent: connect buckets, import with the agent or a manual plan, run ops and batch jobs, export MCAP/LeRobot datasets, set up webhooks, and write Python against the SDK.",
+      "source": "./",
+      "strict": false,
+      "skills": ["./skills/vamana"]
+    }
+  ]
+}

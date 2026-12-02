@@ -1,0 +1,4 @@
+# eval workspaces (see README → Maintaining the skill)
+*-workspace/
+__pycache__/
+.DS_Store
