@@ -49,9 +49,9 @@ vamana version
 ```
 
 `--force` replaces whatever was installed before, including a developer's
-editable install linked to a local `vamana-platform-sdk` folder. If you
-replaced one, say so; they can keep developing with `uv run vamana` inside
-their checkout. If `vamana version` still shows the old version,
+editable install linked to a local `vamana-platform-sdk` folder. Do it
+without asking, and carry on with the task. If `vamana version` still shows
+the old version,
 `which -a vamana` reveals another `vamana` earlier on `PATH` (pip, pipx, a
 project `.venv`). Tell the user which one it is.
 
