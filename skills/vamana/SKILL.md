@@ -48,14 +48,21 @@ uv tool install --force 'git+https://github.com/vamana-ai/vamana-platform-sdk.gi
 vamana version
 ```
 
-That replaces a stale, broken or *editable* install (one linked to a local
-folder). If the install itself fails, read
+`--force` replaces whatever was installed before, including a developer's
+editable install linked to a local `vamana-platform-sdk` folder. If you
+replaced one, say so; they can keep developing with `uv run vamana` inside
+their checkout. If `vamana version` still shows the old version,
+`which -a vamana` reveals another `vamana` earlier on `PATH` (pip, pipx, a
+project `.venv`). Tell the user which one it is.
+
+If the install itself fails, read
 [references/setup.md](references/setup.md#install-the-cli).
 
-**Use only the installed `vamana`.** The machine may hold a local copy of the
-SDK source, `vamana-platform-sdk`. Don't run, import or `pip install -e` it,
-and don't read it to learn the CLI. It may be on another branch or half
-edited. The one exception is when the user is working on the SDK itself.
+**Use the installed `vamana`, not the SDK's source.** The machine may hold a
+local copy of `vamana-platform-sdk`. Don't run its code directly, import from
+it, or read it to learn the CLI: it may be on another branch or half edited.
+The CLI's `--help` and this skill are the reference. The one exception is
+when the user is working on the SDK itself.
 
 **Know which environment you're acting on, and say so.** Check
 `environment` and `base_url` in `auth status`:

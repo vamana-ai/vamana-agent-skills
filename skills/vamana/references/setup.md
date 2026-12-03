@@ -34,25 +34,26 @@ vamana version          # 0.4.0.dev0 or later
 ### Fix a broken or old install
 
 If `vamana version` crashes, prints below 0.4.0, or `vamana imports --help`
-says there's no such command, run the install command above again. `--force`
-replaces whatever was there, including:
-
-- an editable install linked to a local `vamana-platform-sdk` folder (a
-  common cause of `ModuleNotFoundError` after that folder changes branch);
-- an older 0.3 install.
-
-Check that it took:
+says there's no such command, first see what is installed:
 
 ```sh
+which -a vamana                                        # the first one is what runs
 uv tool list --show-version-specifiers | grep vamana
-#   good: vamana v0.4.x [required: git+https://github.com/vamana-ai/vamana-platform-sdk.git@dev]
-#   bad:  vamana v0.3.1 [required: file:///…/vamana-platform-sdk]   (a local, possibly editable, install)
-vamana version
+#   vamana v0.4.x [required: git+https://github.com/vamana-ai/vamana-platform-sdk.git@dev]   ← from GitHub
+#   vamana v0.3.1 [required: file:///…/vamana-platform-sdk]                                ← a local folder (a developer's)
 ```
 
-If a different `vamana` comes first on `PATH` (for example from pip or
-pipx), `which -a vamana` shows each one. Remove the extra one with
-`pipx uninstall vamana` or `pip uninstall vamana`, after asking the user.
+Then run the install command above again. `--force` replaces it, whether it
+came from GitHub, an old 0.3 install, or a local (editable) folder.
+
+If `vamana version` still shows the old version afterwards, another
+`vamana` comes first on `PATH` (pip, pipx, a project `.venv`). Tell the
+user which one, and uninstall nothing without asking.
+
+**Note for SDK developers:** keep the global `vamana` installed from
+GitHub, and run your work in progress with `uv run vamana` inside your
+checkout. A global editable install follows whatever branch the folder is on,
+and that's how agents and scripts end up running half-finished code.
 
 ## Use the SDK in a Python project
 
