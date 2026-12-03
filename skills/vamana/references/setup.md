@@ -26,10 +26,33 @@ vamana version          # 0.4.0.dev0 or later
 
 - **Without uv:** `pipx install 'git+https://github.com/vamana-ai/vamana-platform-sdk.git@dev'`.
 - **Upgrade:** run the same `uv tool install --force ...` again.
-- **`Repository not found` or an auth prompt:** the user's git has no access
+- **`Repository not found`, `could not read Username`, or an auth prompt:** the user's git has no access
   to `vamana-ai`. They need to be added to the organization, or to run
   `gh auth login`. Report this; don't look for another source.
 - **Never install the unrelated `vamana` package from PyPI.**
+
+### Fix a broken or old install
+
+If `vamana version` crashes, prints below 0.4.0, or `vamana imports --help`
+says there's no such command, run the install command above again. `--force`
+replaces whatever was there, including:
+
+- an editable install linked to a local `vamana-platform-sdk` folder (a
+  common cause of `ModuleNotFoundError` after that folder changes branch);
+- an older 0.3 install.
+
+Check that it took:
+
+```sh
+uv tool list --show-version-specifiers | grep vamana
+#   good: vamana v0.4.x [required: git+https://github.com/vamana-ai/vamana-platform-sdk.git@dev]
+#   bad:  vamana v0.3.1 [required: file:///…/vamana-platform-sdk]   (a local, possibly editable, install)
+vamana version
+```
+
+If a different `vamana` comes first on `PATH` (for example from pip or
+pipx), `which -a vamana` shows each one. Remove the extra one with
+`pipx uninstall vamana` or `pip uninstall vamana`, after asking the user.
 
 ## Use the SDK in a Python project
 
@@ -79,6 +102,25 @@ vamana auth logout          # forgets the saved login; doesn't revoke the key
 
 Never ask the user to paste a key into the chat, and never write one into a
 file in the project. The CLI does not read `.env` files.
+
+## Environments
+
+| Environment | API | Web app | CLI 0.4 |
+|---|---|---|---|
+| `dev` (default) | `https://platform-api-dev.vamana.ai` | https://platform-dev.vamana.ai | supported |
+| `prod` | `https://platform-api.vamana.ai` | https://platform.vamana.ai | not yet. Prod still runs the previous API, and 0.4 stops with a message instead of sending requests. |
+
+- **Choosing one:** `vamana auth login --env dev`, `VAMANA_ENV=dev`, or
+  `Vamana(env="dev")`.
+- **Seeing which one is in use:** `vamana auth status` (`environment` and
+  `base_url` in `--json`).
+- **Keys don't cross over.** Each environment has its own organizations and
+  API keys. A dev key doesn't work on prod, and the other way round.
+- **To keep both,** log in once per environment with a profile:
+  `vamana --profile dev auth login --env dev`, then
+  `vamana --profile dev ...`.
+- **Prod for now:** someone who needs prod today uses the 0.3 CLI from the
+  SDK's `main` branch. This skill doesn't cover it.
 
 ## Profiles and the API address
 

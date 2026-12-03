@@ -30,16 +30,52 @@ local files ──────────────upload──────�
 ## Start here
 
 ```sh
-vamana version && vamana auth status --json
+vamana version            # must be 0.4.0 or later
+vamana auth status --json # which environment, organization, scope, permissions
 ```
 
-If `vamana` is missing, the key is missing or invalid, or the user wants to
-install, log in, change API, connect a bucket or check roles, read
-[references/setup.md](references/setup.md) first.
+**Repair the CLI before doing anything else** if `vamana version`:
 
-In `auth status`, check `organization.name`. Also check `api_key.scope`: a
-`read` key can only read. Check `permissions` too; connecting buckets and
-webhooks needs an admin.
+- isn't found;
+- crashes (a traceback, `ModuleNotFoundError`);
+- or prints a version below 0.4.0. Version 0.3 speaks the previous API, so
+  its commands fail.
+
+Reinstall it from GitHub and check again:
+
+```sh
+uv tool install --force 'git+https://github.com/vamana-ai/vamana-platform-sdk.git@dev'
+vamana version
+```
+
+That replaces a stale, broken or *editable* install (one linked to a local
+folder). If the install itself fails, read
+[references/setup.md](references/setup.md#install-the-cli).
+
+**Use only the installed `vamana`.** The machine may hold a local copy of the
+SDK source, `vamana-platform-sdk`. Don't run, import or `pip install -e` it,
+and don't read it to learn the CLI. It may be on another branch or half
+edited. The one exception is when the user is working on the SDK itself.
+
+**Know which environment you're acting on, and say so.** Check
+`environment` and `base_url` in `auth status`:
+
+- **dev** is `https://platform-api-dev.vamana.ai` (web app
+  https://platform-dev.vamana.ai). It's the default, and the only one CLI 0.4
+  supports.
+- **prod** is `https://platform-api.vamana.ai`. It still runs the previous
+  API, so 0.4 refuses it with a message. Tell the user prod isn't supported by
+  this CLI yet. To use dev, they run `vamana auth login --env dev`.
+
+Separate environments have separate organizations and API keys.
+
+If the key is missing or invalid, or the user wants to install, log in or
+connect a bucket, read [references/setup.md](references/setup.md). In
+`auth status`, also check:
+
+- `organization.name`;
+- `api_key.scope`: a `read` key can only read;
+- `permissions`: connecting buckets and webhooks needs an admin.
 
 ## Rules for driving the CLI
 
@@ -200,10 +236,8 @@ vamana jobs download RUN_ID ./results/RUN_ID
   reuses an existing "Footage". Workspace names can repeat.
 - **Some flags go before the command**: global flags such as
   `vamana --profile NAME ...` and `--json-style`.
-- **The default API is Vamana's dev platform**
-  (`https://platform-api-dev.vamana.ai`). The web app is
-  https://platform-dev.vamana.ai. Don't switch with `--base-url` unless the
-  user says so.
+- **Don't switch environment or `--base-url` on your own.** Only switch when
+  the user asks, and always name the environment in your report.
 
 ## Finish with a report
 
