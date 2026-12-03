@@ -33,6 +33,8 @@ with Vamana() as client:                # closes the HTTP connections at the end
     ...
 ```
 
+- **Address:** `Vamana()` targets Vamana production, which isn't live for
+  this SDK yet. Until it is, pass `base_url="https://platform-api-dev.vamana.ai"` or set `VAMANA_BASE_URL`.
 - **Credentials, in order:** `api_key=`, then `profile=`, then
   `VAMANA_API_KEY`, then the default saved login.
 - **In an app,** read the key from the environment or a secret manager.
