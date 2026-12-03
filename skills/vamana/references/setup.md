@@ -104,24 +104,23 @@ vamana auth logout          # forgets the saved login; doesn't revoke the key
 Never ask the user to paste a key into the chat, and never write one into a
 file in the project. The CLI does not read `.env` files.
 
-## Environments
+## Which Vamana
 
-| Environment | API | Web app | CLI 0.4 |
+| | API address | Web app | Status |
 |---|---|---|---|
-| `dev` (default) | `https://platform-api-dev.vamana.ai` | https://platform-dev.vamana.ai | supported |
-| `prod` | `https://platform-api.vamana.ai` | https://platform.vamana.ai | not yet. Prod still runs the previous API, and 0.4 stops with a message instead of sending requests. |
+| Production (the CLI's default) | `https://platform-api.vamana.ai` | https://platform.vamana.ai | Not live for CLI 0.4 yet. The CLI stops with a message instead of sending anything. |
+| Dev | `https://platform-api-dev.vamana.ai` | https://platform-dev.vamana.ai | **Use this until production is live** (see "Until Vamana production is live" in SKILL.md). |
 
-- **Choosing one:** `vamana auth login --env dev`, `VAMANA_ENV=dev`, or
-  `Vamana(env="dev")`.
-- **Seeing which one is in use:** `vamana auth status` (`environment` and
-  `base_url` in `--json`).
-- **Keys don't cross over.** Each environment has its own organizations and
-  API keys. A dev key doesn't work on prod, and the other way round.
-- **To keep both,** log in once per environment with a profile:
-  `vamana --profile dev auth login --env dev`, then
+- **Choosing one:** by address only. Use `vamana auth login --base-url URL`,
+  `VAMANA_BASE_URL`, or `Vamana(base_url=URL)`. There are no environment
+  names.
+- **Seeing which one is in use:** `vamana auth status` (`base_url` and
+  `environment` in `--json`).
+- **Keys don't cross over.** Each Vamana has its own organizations and API
+  keys, so a dev key doesn't work on production.
+- **To keep both,** use profiles:
+  `vamana --profile dev auth login --base-url https://platform-api-dev.vamana.ai`, then
   `vamana --profile dev ...`.
-- **Prod for now:** someone who needs prod today uses the 0.3 CLI from the
-  SDK's `main` branch. This skill doesn't cover it.
 
 ## Profiles and the API address
 
@@ -129,7 +128,7 @@ file in the project. The CLI does not read `.env` files.
   - log in with `vamana --profile acme auth login`;
   - use it with `vamana --profile acme ...`, or set `VAMANA_PROFILE=acme`;
   - in the SDK, pass `Vamana(profile="acme")`.
-- **API address:** the default is `https://platform-api-dev.vamana.ai`.
+- **API address:** the default is Vamana production (`https://platform-api.vamana.ai`).
   - Override it with `vamana auth login --base-url URL`,
     `VAMANA_BASE_URL`, or `Vamana(base_url=...)`.
   - A saved login keeps the address it was saved with.

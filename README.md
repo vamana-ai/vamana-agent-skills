@@ -109,24 +109,28 @@ vamana version
 - **For Python projects that use the SDK:**
   `uv add 'vamana @ git+https://github.com/vamana-ai/vamana-platform-sdk.git@dev'`.
 
-## 3. Log in
+## 3. Log in (dev platform, until production is live)
 
-1. In the web app (https://platform-dev.vamana.ai), open **Developers → API
+The CLI points at Vamana production by default, but production isn't live
+for this CLI yet. For now, log in to the dev platform:
+
+1. In the dev web app (https://platform-dev.vamana.ai), open **Developers → API
    keys → Create key**. Only owners and admins can create keys. Pick
    **Full** to let the agent change things, or **Read only** for questions
    only.
-2. Save the key, choosing one of these:
+2. Save it, choosing one of these:
 
    ```sh
-   vamana auth login                 # paste at the hidden prompt; saved for this user
-   # or keep it out of disk entirely:
-   export VAMANA_API_KEY=vmn_...     # e.g. from your secret manager
+   vamana auth login --base-url https://platform-api-dev.vamana.ai      # paste the key at the hidden prompt
+   # or keep it out of disk entirely (e.g. from your secret manager):
+   export VAMANA_API_KEY=vmn_... VAMANA_BASE_URL=https://platform-api-dev.vamana.ai
    ```
 
-3. Check it: `vamana auth status`.
+3. Check it: `vamana auth status`. It should show the dev address.
 
-Don't paste the key into the agent's chat. The skill tells agents never to
-ask for it there.
+The skill does this setup on its own when it finds the CLI pointed at
+production, and tells you it switched to dev. Don't paste the key into the
+agent's chat; the skill tells agents never to ask for it there.
 
 ## 4. Try it
 

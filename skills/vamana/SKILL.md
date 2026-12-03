@@ -64,17 +64,31 @@ it, or read it to learn the CLI: it may be on another branch or half edited.
 The CLI's `--help` and this skill are the reference. The one exception is
 when the user is working on the SDK itself.
 
-**Know which environment you're acting on, and say so.** Check
-`environment` and `base_url` in `auth status`:
+**Know which Vamana you're acting on, and say so.** `vamana auth status --json`
+gives `base_url` and `environment`. Each Vamana has its own organizations and
+API keys.
 
-- **dev** is `https://platform-api-dev.vamana.ai` (web app
-  https://platform-dev.vamana.ai). It's the default, and the only one CLI 0.4
-  supports.
-- **prod** is `https://platform-api.vamana.ai`. It still runs the previous
-  API, so 0.4 refuses it with a message. Tell the user prod isn't supported by
-  this CLI yet. To use dev, they run `vamana auth login --env dev`.
+<!-- TEMPORARY: remove this block once Vamana production serves the new API. -->
+**Until Vamana production is live, use the dev platform.**
 
-Separate environments have separate organizations and API keys.
+The CLI points at production by default. Production isn't live for this CLI
+yet, so it stops with *"Vamana production isn't available for this CLI (0.4)
+yet"*. When you see that, or `auth status` shows production, switch to dev:
+
+| The key comes from | Do |
+|---|---|
+| A saved login (`vamana auth login`) | Ask the user to run `vamana auth login --base-url https://platform-api-dev.vamana.ai` with a key from https://platform-dev.vamana.ai (Developers → API keys). |
+| `VAMANA_API_KEY` | Start every command with `export VAMANA_BASE_URL=https://platform-api-dev.vamana.ai && ...`. Ask the user to add `VAMANA_BASE_URL` to their shell profile. |
+| Python code | `Vamana(base_url="https://platform-api-dev.vamana.ai")`, or set `VAMANA_BASE_URL`. |
+
+When you switch to dev, tell the user once, in these words:
+
+> Vamana's production platform isn't live yet, so I've switched the CLI to
+> the dev platform (platform-dev.vamana.ai). We'll use dev until production
+> is live.
+
+Don't point the CLI at any other address on your own.
+<!-- END TEMPORARY -->
 
 If the key is missing or invalid, or the user wants to install, log in or
 connect a bucket, read [references/setup.md](references/setup.md). In
